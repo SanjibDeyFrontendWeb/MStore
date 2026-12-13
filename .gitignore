@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# secrets — never commit real env files
+.env
+.env.*
+!.env.example
+
+# builds & logs
+.next/
+out/
+dist/
+*.log
+.DS_Store
+
+# local tooling
+.claude/settings.local.json
+.claude/
+.next-build/
+.vercel
