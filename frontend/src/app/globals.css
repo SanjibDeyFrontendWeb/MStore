@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ─────────────────────────
+   Classic editorial palette (ivory, ink, terracotta) with modern UI neutrals. */
+@theme {
+  --color-canvas: #f6f2ea;
+  --color-paper: #fbf9f5;
+  --color-sand: #ebe3d5;
+  --color-stone: #d9cfbf;
+  --color-ink: #141311;
+  --color-ink-soft: #2a2825;
+  --color-muted: #6f6a62;
+  --color-clay: #b5532a;
+  --color-clay-dark: #8f3f1e;
+  --color-clay-soft: #f3dfd2;
+  --color-moss: #4c5b3f;
+  --color-moss-soft: #e2e7d8;
+  --color-gold: #b8923a;
+
+  --font-display: var(--font-fraunces), "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes shimmer {
+    from { background-position: -400px 0; }
+    to { background-position: 400px 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection { @apply bg-clay text-white; }
+  h1, h2, h3, .font-display { font-optical-sizing: auto; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-clay; }
+  input, select, textarea { font: inherit; }
+}
+
+@utility btn {
+  @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 ease-out-expo disabled:pointer-events-none disabled:opacity-50 cursor-pointer select-none;
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10; }
+  /* Full-width layout: same side padding as .container-x, no max width */
+  .container-full { @apply mx-auto w-full px-5 sm:px-8 lg:px-10; }
+  /* Edge-to-edge blocks inset to line up with the hero card */
+  .inset-full { @apply w-full px-3 sm:px-5; }
+
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-muted; }
+
+  .btn-primary { @apply btn bg-ink text-canvas hover:bg-clay hover:shadow-[0_12px_30px_-10px_rgba(181,83,42,0.6)] active:scale-[0.98]; }
+  .btn-clay { @apply btn bg-clay text-white hover:bg-clay-dark hover:shadow-[0_12px_30px_-10px_rgba(181,83,42,0.7)] active:scale-[0.98]; }
+  .btn-outline { @apply btn border border-ink/15 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-canvas active:scale-[0.98]; }
+  .btn-ghost { @apply btn bg-transparent text-ink hover:bg-ink/5; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700 active:scale-[0.98]; }
+  .btn-sm { @apply px-4 py-2 text-xs; }
+
+  .field-label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink/70; }
+  .field {
+    @apply w-full rounded-xl border border-ink/12 bg-white/80 px-4 py-3 text-sm text-ink placeholder:text-muted/70
+      transition-all duration-200 outline-none hover:border-ink/25 focus:border-clay focus:bg-white focus:ring-4 focus:ring-clay/10;
+  }
+  select.field {
+    @apply cursor-pointer appearance-none truncate bg-no-repeat pr-11;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236f6a62' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-size: 12px;
+    background-position: right 1.1rem center;
+  }
+  .field-error { @apply border-red-400 focus:border-red-500 focus:ring-red-500/10; }
+
+  .card { @apply rounded-3xl border border-ink/8 bg-paper; }
+
+  .link-underline {
+    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0
+      after:bg-current after:transition-transform after:duration-500 after:ease-out-expo hover:after:origin-left hover:after:scale-x-100;
+  }
+
+  .skeleton {
+    @apply rounded-xl bg-sand;
+    background-image: linear-gradient(90deg, transparent 0, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
+    background-size: 400px 100%;
+    background-repeat: no-repeat;
+    animation: var(--animate-shimmer);
+  }
+
+  .grain::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Admin */
+  .admin-card { @apply rounded-2xl border border-ink/8 bg-white shadow-[0_1px_2px_rgba(20,19,17,0.04)]; }
+  .table-head { @apply px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-muted whitespace-nowrap; }
+  .table-cell { @apply px-4 py-3.5 text-sm align-middle; }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Long-form policy copy */
+@layer components {
+  .prose-policy { @apply space-y-4 text-[15px] leading-[1.8] text-ink/75; }
+  .prose-policy h3 { @apply pt-2 font-semibold text-ink; }
+  .prose-policy ul { @apply space-y-2 pl-1; }
+  .prose-policy ul > li { @apply relative pl-6; }
+  .prose-policy ul > li::before { content: ""; @apply absolute left-0 top-[0.75em] h-1.5 w-1.5 rounded-full bg-clay; }
+  .prose-policy a { @apply font-semibold text-ink underline decoration-clay/40 underline-offset-4 transition hover:decoration-clay; }
+  .prose-policy strong { @apply font-semibold text-ink; }
+  .prose-policy table { @apply w-full overflow-hidden rounded-2xl border border-ink/8 text-sm; }
+  .prose-policy th { @apply bg-paper px-4 py-3 text-left font-semibold text-ink; }
+  .prose-policy td { @apply border-t border-ink/8 px-4 py-3; }
+}
+
+@media print {
+  header, footer, aside, .no-print { display: none !important; }
+}
