@@ -12,7 +12,7 @@
 
 **Live links**
 
-- Frontend (Vercel): `https://<your-project>.vercel.app` ← fill in after deploying
+- Frontend (Vercel): `https://mstoregoods.vercel.app/` ← fill in after deploying
 - API (Render): https://mstore-api.onrender.com/api · health check: https://mstore-api.onrender.com/api/health
 - GitHub: https://github.com/SanjibDeyFrontendWeb/MStore
 - Postman: [`postman/MStore.postman_collection.json`](postman/MStore.postman_collection.json)
