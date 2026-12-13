@@ -13,8 +13,8 @@
 **Live links**
 
 - Frontend (Vercel): `https://<your-project>.vercel.app` ← fill in after deploying
-- API (Render): `https://<your-api>.onrender.com/api` · health check: `https://<your-api>.onrender.com/api/health`
-- GitHub: `https://github.com/<your-username>/mstore`
+- API (Render): https://mstore-api.onrender.com/api · health check: https://mstore-api.onrender.com/api/health
+- GitHub: https://github.com/SanjibDeyFrontendWeb/MStore
 - Postman: [`postman/MStore.postman_collection.json`](postman/MStore.postman_collection.json)
 
 **Test credentials** (created by `npm run seed`)
@@ -196,7 +196,7 @@ erDiagram
 
 ## API endpoints
 
-Base URL: `/api` · Errors always look like `{ "success": false, "message": "...", "details": [{ "field", "message" }] }`
+Base URL: `/api` (live: `https://mstore-api.onrender.com/api`) · Errors always look like `{ "success": false, "message": "...", "details": [{ "field", "message" }] }`
 
 | Method | Path | Access | Notes |
 |---|---|---|---|
@@ -261,6 +261,50 @@ Base URL: `/api` · Errors always look like `{ "success": false, "message": "...
 | DELETE | `/newsletter/:id` | Admin | Unsubscribe |
 
 **Status codes used:** 200, 201, 400 (validation / bad state), 401 (no/invalid/expired token), 402 (demo card declined), 403 (wrong role, pending/blocked, customer vs staff token), 404, 409 (conflicts: duplicate, race lost, in use), 413, 429 (rate limit), 500 (generic message in production).
+
+### Live API: full URLs
+
+Every endpoint above is served from **`https://mstore-api.onrender.com/api`**. Put that in front of any path in the table, e.g. `GET /products` → `https://mstore-api.onrender.com/api/products`.
+
+**Public: open these in a browser**
+
+| What | Full URL |
+|---|---|
+| Health check | https://mstore-api.onrender.com/api/health |
+| All categories (with product counts) | https://mstore-api.onrender.com/api/categories |
+| One category by slug | https://mstore-api.onrender.com/api/categories/electronics |
+| Products (paginated) | https://mstore-api.onrender.com/api/products?page=1&limit=12 |
+| Search + sort | https://mstore-api.onrender.com/api/products?search=head&sort=-price&page=1&limit=5 |
+| Filter by category, price, stock | https://mstore-api.onrender.com/api/products?category=footwear&minPrice=1000&maxPrice=7000&inStock=true |
+| Products on sale | https://mstore-api.onrender.com/api/products?onSale=true |
+| Featured products | https://mstore-api.onrender.com/api/products?featured=true |
+| PIN code → state / city | https://mstore-api.onrender.com/api/pincode/560038 |
+
+**Protected calls: send `Authorization: Bearer <accessToken>`**
+
+Get the token from `POST https://mstore-api.onrender.com/api/auth/login` (staff/admin) or `POST https://mstore-api.onrender.com/api/customer/login` (shopper).
+
+| Who | Example full URL |
+|---|---|
+| Staff / admin | `GET https://mstore-api.onrender.com/api/auth/me` |
+| Staff / admin | `GET https://mstore-api.onrender.com/api/orders?page=1&limit=10&status=all&sort=-createdAt` |
+| Admin | `GET https://mstore-api.onrender.com/api/orders?from=2026-12-01&to=2026-12-31&channel=online` |
+| Admin | `GET https://mstore-api.onrender.com/api/orders/revenue/daily?days=14` |
+| Admin | `GET https://mstore-api.onrender.com/api/dashboard/stats` |
+| Admin | `GET https://mstore-api.onrender.com/api/dashboard/low-stock?page=1&limit=20` |
+| Admin | `GET https://mstore-api.onrender.com/api/products?status=all&lowStock=true` |
+| Admin | `GET https://mstore-api.onrender.com/api/stock-movements?type=sale&page=1&limit=10` |
+| Admin | `GET https://mstore-api.onrender.com/api/users?status=pending&page=1&limit=10` |
+| Admin | `GET https://mstore-api.onrender.com/api/customers?status=all&page=1&limit=10` |
+| Admin | `GET https://mstore-api.onrender.com/api/contact?status=all&page=1&limit=10` |
+| Admin | `GET https://mstore-api.onrender.com/api/newsletter?page=1&limit=10` |
+| Customer | `GET https://mstore-api.onrender.com/api/customer/summary` |
+| Customer | `GET https://mstore-api.onrender.com/api/customer/orders?status=active&page=1&limit=10` |
+| Customer | `POST https://mstore-api.onrender.com/api/customer/orders` (checkout) |
+| Owner / admin | `GET https://mstore-api.onrender.com/api/orders/:id/invoice` · customer: `GET https://mstore-api.onrender.com/api/customer/orders/:id/invoice` (PDF) |
+
+**Postman:** set the collection variable `baseUrl` to `https://mstore-api.onrender.com/api` and run the collection. It logs in, stores the tokens and ids, and calls every endpoint.
+
 
 ---
 
