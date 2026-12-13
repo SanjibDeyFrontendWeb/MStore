@@ -84,6 +84,15 @@ git config --global user.email "you@example.com"
 
 ### 2.2 Start the local repo
 
+> **Already done:** the repo is initialised and the commits in 2.4 are already made. If so, skip to **2.5 Push**.
+
+**If Git says "detected dubious ownership":** the D: drive doesn't record file owners, so Git asks you to trust the folder once. Run this from the project folder:
+
+```powershell
+git config --global --add safe.directory "$((Get-Location).Path -replace '\\','/')"
+```
+
+
 ```powershell
 git init -b main
 ```
@@ -386,4 +395,5 @@ Test credentials (user + admin):
 | Render log: `bad auth` | The `MONGODB_URI` user/password is wrong. A password with `@ : / ?` must be URL-encoded. |
 | Vercel build: *No Next.js version detected* / missing `package.json` | Root Directory isn't `frontend`: Settings → General → Root Directory. |
 | Logged out right after deploying | Expected, because new JWT secrets invalidate old tokens. Just sign in again. |
+| `fatal: detected dubious ownership in repository` | See step 2.2: add the folder once with `git config --global --add safe.directory`. |
 | `git push` rejected (*fetch first*) | The GitHub repo was created with a README. Run `git pull origin main --allow-unrelated-histories`, then push again. |
