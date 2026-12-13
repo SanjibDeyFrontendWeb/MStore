@@ -1,0 +1,11 @@
+# Store and check out text files with LF line endings on every OS.
+# Render and Vercel build on Linux, and this stops Git's LF/CRLF warnings on Windows.
+* text=auto eol=lf
+
+# Binary files: never touch their bytes
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
